@@ -55,16 +55,26 @@ avanzados ni despliegue en internet.
 | RNF-05 | No usar frameworks complejos. |
 
 ## 8. Trazabilidad
-Se completará a medida que avance la implementación.
+Relación entre lo solicitado, lo implementado y la evidencia (casos en `docs/pruebas.md`).
 
-| Requisito | Implementación (archivo) | Evidencia de prueba |
+| Requisito | Implementación | Pruebas |
 |---|---|---|
-| RF-01 | Pendiente | Pendiente |
-| RF-02 | Pendiente | Pendiente |
-| RF-03 | Pendiente | Pendiente |
-| RF-04 | Pendiente | Pendiente |
-| RF-05 | Pendiente | Pendiente |
-| RF-06 | Pendiente | Pendiente |
-| RF-07 | Pendiente | Pendiente |
-| RF-08 | Pendiente | Pendiente |
-| RN-01 a RN-06 | Pendiente | Pendiente |
+| RF-01 | `login.php`, `logout.php`, `includes/auth.php`, `assets/js/login.js` | CP-01 a CP-04 |
+| RF-02 | `productos/crear.php`, `productos/_form.php`, `includes/productos_funciones.php`, `assets/js/producto.js` | CP-05 a CP-09 |
+| RF-03 | `productos/index.php` | CP-10 |
+| RF-04 | `productos/index.php` (consulta preparada con LIKE) | CP-11, CP-29 |
+| RF-05 | `productos/editar.php`, `productos/_form.php` | CP-12 a CP-14, CP-31 |
+| RF-06 | `productos/desactivar.php`, `productos/index.php` | CP-15, CP-25 |
+| RF-07 | `movimientos/registrar.php`, `movimientos/index.php`, `includes/movimientos_funciones.php`, `assets/js/movimiento.js` | CP-17, CP-18 |
+| RF-08 | `productos/index.php`, `movimientos/registrar.php` | CP-23, CP-24 |
+| RN-01 | `UNIQUE` en `productos.codigo` (`database/tecnostock.sql`) y `validar_producto()` | CP-06 |
+| RN-02 | `CHECK` en la base, validaciones PHP y JavaScript | CP-07, CP-08, CP-20 |
+| RN-03 | Tabla `movimientos` (campos obligatorios y claves foráneas), `registrar_movimiento()` y ajuste al editar | CP-21, CP-31 |
+| RN-04 | `registrar_movimiento()` y `CHECK (stock_actual >= 0)` | CP-19 |
+| RN-05 | `desactivar.php` (cambia `estado`) y claves foráneas `ON DELETE RESTRICT` | CP-15, CP-16 |
+| RN-06 | `registrar_movimiento()`: movimiento y stock en una transacción | CP-22, CP-32 |
+| RNF-01 | XAMPP (Apache, PHP 8, MariaDB) | Todas |
+| RNF-02 | PDO con consultas preparadas en todo el código | CP-29 |
+| RNF-03 | Validación en JavaScript y repetida en PHP | CP-03, CP-27 |
+| RNF-04 | HTML5 + Bootstrap 5, diseño responsivo | CP-30 |
+| RNF-05 | Sin frameworks: PHP, JavaScript y Bootstrap por CDN | n/a |
